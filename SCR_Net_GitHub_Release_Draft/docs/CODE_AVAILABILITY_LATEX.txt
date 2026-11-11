@@ -1,0 +1,7 @@
+\
+    % Paste into main.tex only AFTER creating a public GitHub repository.
+    % Replace YOUR_GITHUB_USERNAME with the actual GitHub account name.
+    % Do not submit a placeholder URL.
+    \section*{Code availability}
+    The source code for SCR-Net is publicly available at
+    \url{https://github.com/YOUR_GITHUB_USERNAME/SCR-Net}.

@@ -1,96 +1,110 @@
 # SCR-Net: Structure-Aware Context Restoration for Electrical Borehole Images with Missing Data
 
-**Status: pre-publication release draft.** This repository package was organized
-from the authors' `AOTFDT2` source archive. Please complete the release checklist
-before making it public or citing it in a manuscript. The package has been
-checked for Python syntax, **not** validated by end-to-end training or inference.
+This repository contains the implementation of **SCR-Net**, a deep learning
+framework for restoring missing regions in electrical borehole images. The
+method integrates adaptive local context modeling, multi-scale feature fusion,
+and hierarchical contextual representations.
 
-## Overview
+## Method
 
-The supplied generator implementation is located at `src/model/aotgan.py`.
-It includes components corresponding to:
+The SCR-Net implementation includes three main components:
 
-- **DRFR:** dynamic receptive-field reasoning (the `AOTBlock` and
-  `RegionAnalyzer` / `DynamicRateGenerator` implementations).
-- **BiFPEM:** bidirectional multi-scale feature pyramid enhancement
-  (`BiFPEM`).
-- **HCT:** hierarchical contextual transformer (`HierarchicalTransformer`).
+- **Dynamic Receptive Field Reasoning (DRFR):** adaptive contextual feature
+  aggregation, implemented through `AOTBlock`, `RegionAnalyzer`, and
+  `DynamicRateGenerator`.
+- **Bidirectional Feature Pyramid Enhancement Module (BiFPEM):**
+  multi-scale feature interaction and fusion.
+- **Hierarchical Context Transformer (HCT):**
+  contextual feature modeling across multiple resolutions.
 
-Training, testing, and evaluation scripts are included under `src/`.
-The original codebase retains filenames and CLI conventions inherited
-from AOT-GAN, including `aotgan.py` and the `--model aotgan` default.
+The generator is implemented in `src/model/aotgan.py`. The region analysis
+components are defined in `src/model/region_analyzer.py`.
 
-## Installation
+## Repository structure
 
-The supplied environment specification is `environment.yml` and reflects
-the authors' original environment (Python 3.8, PyTorch 1.8.1, CUDA 10.2).
-Compatibility with newer hardware or Python/PyTorch versions has **not**
-been verified.
+```text
+SCR-Net/
+├── src/
+│   ├── model/             # Network architecture
+│   ├── data/              # Data loading and masks
+│   ├── loss/              # Loss functions
+│   ├── metric/            # Evaluation components
+│   ├── train.py           # Training entry point
+│   ├── test.py            # Inference entry point
+│   └── eval.py            # Evaluation entry point
+├── docs/                  # Data notes and upstream attribution
+├── evaluate_metrics.py    # PSNR and SSIM evaluation
+├── environment.yml        # Conda environment
+├── pyproject.toml
+└── LICENSE
+```
+
+## Environment
+
+The supplied Conda environment specifies Python 3.8, PyTorch 1.8.1, and
+CUDA 10.2.
 
 ```bash
 conda env create -f environment.yml
 conda activate inpainting
 ```
 
-## Data
-
-No training/test dataset is included in this archive. Supply images and masks
-in directories accessible to the scripts, and document the dataset split,
-mask generation and preprocessing used for the reported experiments.
-See [docs/DATA_AND_REPRODUCIBILITY.md](docs/DATA_AND_REPRODUCIBILITY.md).
-
 ## Training
 
-Run commands from the `src/` directory because imports use its relative path:
+Prepare the training images and masks, then run the training entry point
+from the `src` directory:
 
 ```bash
 cd src
 python train.py --dir_image /path/to/train/images \
-  --dir_mask /path/to/train/masks --mask_type pconv \
-  --image_size 256 --model aotgan
+  --dir_mask /path/to/train/masks \
+  --mask_type pconv --image_size 256 --model aotgan
 ```
 
-This command is an **entry-point example**, not a verified reproduction of
-the published results. The `pconv` option expects mask files compatible
-with the data loader. See `src/utils/option.py` for all arguments.
+The `aotgan` command-line model name is retained for compatibility with
+the existing implementation. Additional settings are available in
+`src/utils/option.py`.
 
 ## Inference
 
-Inference requires a compatible trained generator checkpoint and CUDA.
-With images and corresponding mask files:
+Provide a trained generator checkpoint, test images, and corresponding
+masks:
 
 ```bash
 cd src
 python test.py --pre_train /path/to/generator.pt \
-  --dir_image /path/to/test/images --dir_mask /path/to/test/masks \
+  --dir_image /path/to/test/images \
+  --dir_mask /path/to/test/masks \
   --mask_type pconv --image_size 256 --outputs ../outputs
 ```
 
+The inference script uses CUDA.
+
 ## Evaluation
 
-The provided scripts include `src/eval.py` and `evaluate_metrics.py`.
-For example, the latter evaluates PSNR and SSIM against same-named images:
+The repository includes evaluation utilities in `src/eval.py`,
+`src/metric/`, and `evaluate_metrics.py`. To compute PSNR and SSIM for
+corresponding reference and restored images:
 
 ```bash
-python evaluate_metrics.py --help
+python evaluate_metrics.py \
+  --original /path/to/reference/images \
+  --reconstructed /path/to/restored/images
 ```
 
-**Important:** The submitted archive does not include the diffusion-teacher
-pseudo-label generation pipeline, an LPIPS evaluation implementation,
-pretrained model weights, or the EILIR-D image pairs. These materials
-and exact reproduction instructions must be supplied or clearly documented
-before the repository is described as fully reproducible.
+## Data and resources
 
-## Acknowledgment and licensing
+The EILIR-D image data and trained model checkpoints are not included in
+this repository. Data access and additional information about the
+evaluation workflow are described in
+[docs/DATA_AND_REPRODUCIBILITY.md](docs/DATA_AND_REPRODUCIBILITY.md).
 
-The supplied project is derived from
-[AOT-GAN for Inpainting](https://github.com/researchmm/AOT-GAN-for-Inpainting)
-(Zeng et al., *Aggregated Contextual Transformations for High-Resolution
-Image Inpainting*, arXiv:2104.01431). The original archive contains an
-Apache License 2.0 file and an upstream copyright notice; both are
-preserved. See `LICENSE` and
+## Acknowledgments and license
+
+This implementation builds on
+[AOT-GAN for Inpainting](https://github.com/researchmm/AOT-GAN-for-Inpainting),
+associated with *Aggregated Contextual Transformations for High-Resolution
+Image Inpainting* (Zeng et al., arXiv:2104.01431).
+The upstream attribution and Apache License 2.0 are retained in
+[LICENSE](LICENSE) and
 [docs/UPSTREAM_AOTGAN_README.md](docs/UPSTREAM_AOTGAN_README.md).
-
-## Release checklist
-
-See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).

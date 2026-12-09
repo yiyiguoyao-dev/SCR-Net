@@ -69,6 +69,14 @@ The manuscript uses stripe masks. Supply the corresponding mask files and pseudo
 
 ## 5. Pretrained SCR-Net generator and inference
 
+The pretrained SCR-Net generator is available for download:
+
+| Model | Iterations | Download |
+|---|---:|---|
+| SCR-Net | 250,000 | [G250000.pt](https://github.com/yiyiguoyao-dev/SCR-Net/releases/download/v1.0.0/G250000.pt) |
+
+Place the downloaded checkpoint in `checkpoints/G250000.pt`.
+
 The trained SCR-Net generator checkpoint is named `G250000.pt`. It is distinct from the FPEM-GAN diffusion-teacher weights downloaded in Section 3.
 
 Model distribution: [GitHub Releases](https://github.com/yiyiguoyao-dev/SCR-Net/releases).

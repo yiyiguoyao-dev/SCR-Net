@@ -1,0 +1,12 @@
+# Reference paper environment: Python 3.8.20, PyTorch 2.1.0
+# Install PyTorch 2.1.0 and compatible torchvision for your CUDA version separately.
+numpy
+Pillow
+scipy
+tqdm
+tensorboard
+scikit-image
+scikit-learn
+matplotlib
+pyyaml
+# Full evaluation may require additional packages; see docs/REPRODUCIBILITY.md

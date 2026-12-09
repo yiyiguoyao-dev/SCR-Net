@@ -1,0 +1,18 @@
+# Manuscript-reported values. This file is documentary, not consumed by src/train.py.
+dataset: EILIR-D
+paired_static_dynamic_images: 390
+total_images: 780
+split_pairs: {train: 312, validation: 39, test: 39}
+image_size: 256
+training:
+  batch_size: 4
+  iterations: 250000
+  generator_learning_rate: 0.0001
+  discriminator_learning_rate: 0.0001
+  optimizer: Adam
+  beta1: 0.0
+  beta2: 0.9
+  hardware: NVIDIA RTX 4090D
+  python: 3.8.20
+  pytorch: 2.1.0
+# Manuscript reference values; optimizer beta defaults in the code are preserved.
